@@ -1,0 +1,52 @@
+# Tunable thresholds for the Voice Lesson Analyzer.
+
+cache_dir: cache
+
+ingest:
+  analysis_sr: 44100
+  speech_sr: 16000
+
+separate:
+  model: htdemucs
+  device: mps          # falls back to cpu if mps is unavailable
+
+transcribe:
+  model: small         # whisper model size; use base/tiny if slow
+  compute_type: int8   # faster-whisper on CPU
+  batch_size: 8
+  language: en         # null = auto-detect
+
+segment:
+  hop_s: 0.1                 # frame step for the speech/singing rule
+  window_s: 2.0              # sliding window for word density
+  speech_words_per_s: 1.2    # at or above this word rate -> speech
+  vocal_rms_db: -40          # vocal stem louder than this -> voice active
+  piano_rms_db: -40          # accompaniment louder than this -> piano active
+  steady_cents: 60           # max frame-to-frame pitch change counted as "held"
+  steady_fraction: 0.5       # share of voiced frames that must be held for singing
+  merge_gap_s: 1.0           # gaps shorter than this are merged into neighbours
+  min_segment_s: 1.5         # shorter segments are absorbed into neighbours
+
+notes:
+  basic_pitch_python: null   # path to a separate venv's python; null = this python
+  min_note_s: 0.12           # minimum note length (piano and sung)
+  piano_min_amplitude: 0.3   # Basic Pitch note confidence floor
+  onset_cluster_s: 0.05      # piano onsets closer than this count as one chord
+  pitch_method: torchcrepe   # torchcrepe | pyin
+  crepe_model: full          # full | tiny
+  pitch_confidence: 0.5      # periodicity / voiced-probability floor
+  pitch_hop_s: 0.01
+  fmin_hz: 65
+  fmax_hz: 1100
+  note_split_semitones: 0.7  # pitch jump that starts a new sung note
+  device: mps
+
+voice:
+  steady_portion: 0.5        # analyse the middle 50% of each note
+  max_formant_hz: 5500
+  high_pitch_hz: 350         # above this, formant readings are flagged low confidence
+
+exercises:
+  model: claude-opus-5-5
+  context_s: 60
+  max_tokens: 1024

@@ -1,0 +1,15 @@
+# Python 3.11 only: on macOS + 3.11, Basic Pitch uses CoreML and skips TensorFlow.
+torch==2.8.0
+torchaudio==2.8.0
+whisperx==3.7.2
+demucs==4.1.0
+basic-pitch==0.4.0
+torchcrepe==0.0.24
+setuptools<81
+praat-parselmouth==0.4.7
+librosa==0.11.0
+allosaurus==1.0.2
+numpy>=2.0.2,<2.1
+pyyaml
+anthropic
+notion-client
